@@ -1,15 +1,19 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { NavLink } from "@/components/NavLink";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Github, Linkedin } from "lucide-react";
 
 const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Roles", href: "#roles" },
-  { name: "Skills", href: "#skills" },
-  { name: "Experience", href: "#experience" },
-  { name: "Education", href: "#education" },
-  { name: "Certifications", href: "#certifications" },
-  { name: "Projects", href: "#projects" },
+  { name: "About", path: "/" },
+  { name: "Roles", path: "/roles" },
+  { name: "Skills", path: "/skills" },
+  { name: "Experience", path: "/experience" },
+  { name: "Education", path: "/education" },
+  { name: "Certifications", path: "/certifications" },
+  { name: "Projects", path: "/projects" },
+  { name: "Blog", path: "/blog" },
+  { name: "Docs", path: "/docs" },
 ];
 
 const Navbar = () => {
@@ -24,14 +28,6 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-    setIsMobileMenuOpen(false);
-  };
 
   return (
     <nav
@@ -53,16 +49,18 @@ const Navbar = () => {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
-              <button
+              <NavLink
                 key={link.name}
-                onClick={() => scrollToSection(link.href)}
+                to={link.path}
+                end={link.path === "/"}
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
+                activeClassName="text-foreground"
               >
                 {link.name}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
-              </button>
+              </NavLink>
             ))}
           </div>
 
@@ -84,8 +82,8 @@ const Navbar = () => {
             >
               <Linkedin className="h-5 w-5" />
             </a>
-            <Button variant="default" size="sm" onClick={() => scrollToSection("#projects")}>
-              View Work
+            <Button variant="default" size="sm" asChild>
+              <Link to="/projects">View Work</Link>
             </Button>
           </div>
 
@@ -104,13 +102,16 @@ const Navbar = () => {
           <div className="md:hidden py-4 border-t border-border/50 animate-fade-in">
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
-                <button
+                <NavLink
                   key={link.name}
-                  onClick={() => scrollToSection(link.href)}
+                  to={link.path}
+                  end={link.path === "/"}
+                  onClick={() => setIsMobileMenuOpen(false)}
                   className="text-left text-foreground font-medium py-2 hover:text-primary transition-colors"
+                  activeClassName="text-primary"
                 >
                   {link.name}
-                </button>
+                </NavLink>
               ))}
               <div className="flex gap-4 pt-4 border-t border-border/50">
                 <a

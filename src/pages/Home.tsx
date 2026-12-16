@@ -1,0 +1,25 @@
+import { Helmet } from "react-helmet-async";
+import HeroSection from "@/components/HeroSection";
+
+const Home = () => {
+  return (
+    <>
+      <Helmet>
+        <title>Jignesh Ameta | IT Infra Engineer & AI Researcher</title>
+        <meta
+          name="description"
+          content="Portfolio of Jignesh Ameta - IT Infra Engineer & AI Researcher, and Python/SQL Developer from India. Expertise in system administration, backend development, and cloud infrastructure."
+        />
+        <meta name="keywords" content="Jignesh Ameta, IT Infra Engineer, AI Researcher, Python Developer, SQL, Linux, DevOps, IT Infrastructure" />
+        <meta property="og:title" content="Jignesh Ameta | IT Infra Engineer & AI Researcher" />
+        <meta property="og:description" content="Portfolio of Jignesh Ameta - IT Infra Engineer and AI Researcher from India." />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="canonical" href="https://hacky-coder.vercel.app/" />
+      </Helmet>
+      <HeroSection />
+    </>
+  );
+};
+
+export default Home;
