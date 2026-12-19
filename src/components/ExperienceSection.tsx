@@ -1,6 +1,6 @@
 import { Briefcase, GraduationCap, Calendar, MapPin } from "lucide-react";
 
-const experiences = [
+export const experiences = [
   {
     type: "work",
     title: "Junior Software Engineer L1 Intern",

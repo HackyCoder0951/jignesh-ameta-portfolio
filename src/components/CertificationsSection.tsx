@@ -1,13 +1,13 @@
 import { Award, BadgeCheck } from "lucide-react";
 
-const headlineCert = {
+export const headlineCert = {
   title: "RHCSA — Red Hat Certified System Administrator",
   issuer: "RCAT, Udaipur, Rajasthan",
   period: "Jun 2025 - Jul 2025",
   result: "90%",
 };
 
-const courseraCerts = [
+export const courseraCerts = [
   "AWS Fundamentals",
   "AWS Cloud Support Associate",
   "CompTIA A+ Network",
