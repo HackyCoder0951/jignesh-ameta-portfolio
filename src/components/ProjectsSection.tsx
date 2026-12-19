@@ -24,7 +24,7 @@ const ProjectsSection = () => {
   };
 
   return (
-    <section id="projects" className="py-10 relative overflow-hidden">
+    <section id="projects" className="py-16 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/20 to-background" />
 
       <div className="container mx-auto px-6 relative z-10">

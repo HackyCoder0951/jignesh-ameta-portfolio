@@ -229,15 +229,26 @@ export const skillCategories: SkillCategory[] = [
   }
 ];
 
-export const getSkillLevel = (percentage: number): { label: string; color: string } => {
+export const getSkillLevel = (percentage: number): { label: string; color: string; barColor: string } => {
   if (percentage <= 40) {
-    return { label: "Beginner", color: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30" };
+    return { label: "Beginner", color: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30", barColor: "from-yellow-500 to-yellow-400" };
   } else if (percentage <= 70) {
-    return { label: "Intermediate", color: "bg-blue-500/20 text-blue-400 border-blue-500/30" };
+    return { label: "Intermediate", color: "bg-blue-500/20 text-blue-400 border-blue-500/30", barColor: "from-blue-500 to-blue-400" };
   } else {
-    return { label: "Advanced", color: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" };
+    return { label: "Advanced", color: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30", barColor: "from-emerald-500 to-emerald-400" };
   }
 };
+
+export const categoryAccents = [
+  "from-teal-500/20 to-teal-500/5 text-teal-400 border-teal-500/30",
+  "from-purple-500/20 to-purple-500/5 text-purple-400 border-purple-500/30",
+  "from-sky-500/20 to-sky-500/5 text-sky-400 border-sky-500/30",
+  "from-amber-500/20 to-amber-500/5 text-amber-400 border-amber-500/30",
+  "from-rose-500/20 to-rose-500/5 text-rose-400 border-rose-500/30",
+  "from-indigo-500/20 to-indigo-500/5 text-indigo-400 border-indigo-500/30",
+  "from-emerald-500/20 to-emerald-500/5 text-emerald-400 border-emerald-500/30",
+  "from-fuchsia-500/20 to-fuchsia-500/5 text-fuchsia-400 border-fuchsia-500/30",
+];
 
 export interface CategoryAverage {
   title: string;

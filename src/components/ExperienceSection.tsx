@@ -59,7 +59,7 @@ export const experiences = [
 
 const ExperienceSection = () => {
   return (
-    <section id="experience" className="py-10 relative overflow-hidden">
+    <section id="experience" className="py-16 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-10">

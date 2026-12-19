@@ -36,7 +36,7 @@ const education = [
 
 const EducationSection = () => {
     return (
-        <section id="education" className="py-2 relative overflow-hidden">
+        <section id="education" className="py-16 relative overflow-hidden">
             <div className="container mx-auto px-6 relative z-10">
                 {/* Section Header */}
                 <div className="text-center mb-10">
