@@ -26,7 +26,7 @@ const SkillsMatrixView = ({ categories }: SkillsMatrixViewProps) => {
             style={{
               boxSizing: "border-box",
               gap: "var(--st-space-8) var(--st-space-28)",
-              padding: "var(--st-space-18) var(--st-gutter) var(--st-space-38)",
+              padding: "var(--st-space-18) 0 var(--st-space-38)",
               background: tint.bg,
               color: tint.fg,
             }}
