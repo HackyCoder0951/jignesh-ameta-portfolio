@@ -53,8 +53,8 @@ const SkillsMatrixView = ({ categories }: SkillsMatrixViewProps) => {
                 <div key={group.name} className="contents">
                   <h4 style={{ ...textStyle.meta, margin: 0 }}>{group.name}</h4>
                   <ul
-                    className="flex flex-wrap items-center justify-between list-none"
-                    style={{ margin: 0, padding: "var(--st-space-5) 0", gap: "var(--st-space-7) var(--st-space-20)" }}
+                    className="flex flex-wrap items-center list-none"
+                    style={{ margin: 0, padding: "var(--st-space-5) 0", gap: "var(--st-space-7) var(--st-space-28)" }}
                   >
                     {group.skills.map((skill) => (
                       <li key={skill.name}>
