@@ -57,6 +57,76 @@
     --sidebar-accent-foreground: 0 0% 10%;
     --sidebar-border: 30 10% 85%;
     --sidebar-ring: 358 75% 45%;
+
+    /* Strata design system (Skills section) — spacing/radius/size/font tokens are
+       theme-invariant; colors live in the light/dark blocks below. Prefixed --st- to
+       avoid colliding with the shadcn tokens above that share a name (accent, muted, radius). */
+    --st-space-2: 2px;
+    --st-space-4: 4px;
+    --st-space-5: 5px;
+    --st-space-7: 7px;
+    --st-space-8: 8px;
+    --st-space-10: 10px;
+    --st-space-12: 12px;
+    --st-space-13: 13px;
+    --st-space-16: 16px;
+    --st-space-18: 18px;
+    --st-space-20: 20px;
+    --st-space-24: 24px;
+    --st-space-28: 28px;
+    --st-space-32: 32px;
+    --st-space-36: 36px;
+    --st-space-38: 38px;
+    --st-space-40: 40px;
+    --st-space-44: 44px;
+    --st-space-64: 64px;
+    --st-gutter: 5%;
+    --st-radius-1: 1px;
+    --st-radius-4: 4px;
+    --st-radius-6: 6px;
+    --st-target: 44px;
+    --st-control-height: 54px;
+    --st-row-height: 58px;
+    --st-border-thin: 1px;
+    --st-border-chip: 1.5px;
+    --st-border-frame: 2px;
+    --st-focus-ring: 3px;
+    --st-step-bar: 10px;
+    --st-font-archivo: "Archivo", Arial, sans-serif;
+    --st-font-archivo-72: "Archivo 72", "Archivo", "Arial Narrow", Arial, sans-serif;
+    --st-font-archivo-76: "Archivo 76", "Archivo", "Arial Narrow", Arial, sans-serif;
+    --st-font-archivo-78: "Archivo 78", "Archivo", "Arial Narrow", Arial, sans-serif;
+    --st-font-archivo-80: "Archivo 80", "Archivo", "Arial Narrow", Arial, sans-serif;
+    --st-font-archivo-85: "Archivo 85", "Archivo", "Arial Narrow", Arial, sans-serif;
+    --st-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --st-line: #1a1a1a;
+    --st-accent: #b4222a;
+    --st-on-accent: #fff3ec;
+    --st-layer-1: #f4ded4;
+    --st-layer-2: #efc3b5;
+    --st-layer-3: #e69f92;
+    --st-layer-4: #d97770;
+    --st-layer-5: #b4222a;
+    --st-layer-6: #8c151d;
+    --st-layer-7: #5e1016;
+    --st-layer-8: #2e0c0f;
+    --st-on-layer-1: #2a0a0c;
+    --st-on-layer-2: #2a0a0c;
+    --st-on-layer-3: #2a0a0c;
+    --st-on-layer-4: #2a0a0c;
+    --st-on-layer-5: #fff3ec;
+    --st-on-layer-6: #fff3ec;
+    --st-on-layer-7: #fff3ec;
+    --st-on-layer-8: #fff3ec;
+    --st-faded-layer-1: #917672;
+    --st-faded-layer-2: #8b655f;
+    --st-faded-layer-3: #7f4d48;
+    --st-faded-layer-4: #6c3332;
+    --st-faded-layer-5: #e3a6a4;
+    --st-faded-layer-6: #c78687;
+    --st-faded-layer-7: #a26f70;
+    --st-faded-layer-8: #7b6161;
   }
 
   .dark {
@@ -96,7 +166,78 @@
     --sidebar-accent-foreground: 30 20% 95%;
     --sidebar-border: 20 10% 20%;
     --sidebar-ring: 358 80% 58%;
+
+    --st-line: #f5f2f0;
+    --st-accent: #f0a593;
+    --st-on-accent: #2a0a0c;
+    --st-layer-1: #2b1817;
+    --st-layer-2: #401b1b;
+    --st-layer-3: #571c1f;
+    --st-layer-4: #731d22;
+    --st-layer-5: #921e25;
+    --st-layer-6: #b4222a;
+    --st-layer-7: #db6059;
+    --st-layer-8: #f0a593;
+    --st-on-layer-1: #fff3ec;
+    --st-on-layer-2: #fff3ec;
+    --st-on-layer-3: #fff3ec;
+    --st-on-layer-4: #fff3ec;
+    --st-on-layer-5: #fff3ec;
+    --st-on-layer-6: #fff3ec;
+    --st-on-layer-7: #2a0a0c;
+    --st-on-layer-8: #2a0a0c;
+    --st-faded-layer-1: #796966;
+    --st-faded-layer-2: #896d6a;
+    --st-faded-layer-3: #9a7271;
+    --st-faded-layer-4: #b27d7d;
+    --st-faded-layer-5: #cb8d8c;
+    --st-faded-layer-6: #e3a6a4;
+    --st-faded-layer-7: #642625;
+    --st-faded-layer-8: #85514a;
   }
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/strata/Archivo-w100.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo 72";
+  src: url("/fonts/strata/Archivo-w72.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo 76";
+  src: url("/fonts/strata/Archivo-w76.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo 78";
+  src: url("/fonts/strata/Archivo-w78.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo 80";
+  src: url("/fonts/strata/Archivo-w80.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo 85";
+  src: url("/fonts/strata/Archivo-w85.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
 }
 
 @layer base {
@@ -210,6 +351,18 @@
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
     background: hsl(var(--foreground));
     color: hsl(var(--background));
+  }
+
+  .st-skill-btn:hover,
+  .st-skill-btn[aria-pressed="true"] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+  }
+
+  .st-skill-btn:focus-visible {
+    outline: var(--st-focus-ring) solid currentColor;
+    outline-offset: 4px;
   }
 
   @media (max-width: 760px) {

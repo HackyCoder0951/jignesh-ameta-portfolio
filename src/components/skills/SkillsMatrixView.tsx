@@ -1,25 +1,36 @@
 import { getCategoryTint } from "@/data/skills";
-import LevelBars from "./LevelBars";
+import SkillButton from "./SkillButton";
+import { textStyle } from "./strataText";
 import type { RenderedCategory } from "./useSkillsExplorer";
 
 interface SkillsMatrixViewProps {
   categories: RenderedCategory[];
-  theme: "light" | "dark";
 }
 
+/** The only two wave paths given in the Strata export (`components/Layer/preview.html`),
+ * used in turn for every band transition — copied verbatim, not invented. */
 const WAVES = [
   "M0 30C200 4 420 8 640 20S1060 34 1280 10V40H0Z",
   "M0 12C240 34 420 30 660 16S1080 4 1280 24V40H0Z",
-  "M0 22C160 6 380 2 620 18S1000 38 1280 14V40H0Z",
 ];
 
-const SkillsMatrixView = ({ categories, theme }: SkillsMatrixViewProps) => {
+const SkillsMatrixView = ({ categories }: SkillsMatrixViewProps) => {
   return (
     <div className="relative left-1/2 right-1/2 -mx-[50vw] w-screen">
       {categories.map((cat, i) => {
-        const tint = getCategoryTint(i, theme);
+        const tint = getCategoryTint(i);
         return (
-          <div key={cat.title} className="relative px-[5%] py-9" style={{ background: tint.bg, color: tint.fg }}>
+          <div
+            key={cat.title}
+            className="relative flex flex-wrap items-center"
+            style={{
+              boxSizing: "border-box",
+              gap: "var(--st-space-8) var(--st-space-28)",
+              padding: "var(--st-space-18) var(--st-gutter) var(--st-space-38)",
+              background: tint.bg,
+              color: tint.fg,
+            }}
+          >
             {i > 0 && (
               <svg
                 aria-hidden="true"
@@ -30,25 +41,24 @@ const SkillsMatrixView = ({ categories, theme }: SkillsMatrixViewProps) => {
                 <path d={WAVES[i % WAVES.length]} fill={tint.bg} />
               </svg>
             )}
-            <h3 className="font-mono text-base mb-5">
-              {cat.title} <span className="opacity-70">{cat.matchLabel}</span>
+            <h3 style={{ ...textStyle.layerHeading, flex: "1 1 220px", margin: 0 }}>
+              {cat.title}
+              <span style={{ ...textStyle.count, display: "block" }}>{cat.matchLabel}</span>
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] gap-x-5 gap-y-3 items-center">
+            <div
+              className="grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] items-center"
+              style={{ flex: "999 1 560px", minWidth: 0, gap: `0 var(--st-space-20)` }}
+            >
               {cat.groups.map((group) => (
                 <div key={group.name} className="contents">
-                  <h4 className="font-mono text-sm opacity-80 m-0">{group.name}</h4>
-                  <ul className="flex flex-wrap gap-x-5 gap-y-2 m-0 p-0 list-none py-1 items-center">
+                  <h4 style={{ ...textStyle.meta, margin: 0 }}>{group.name}</h4>
+                  <ul
+                    className="flex flex-wrap items-center list-none"
+                    style={{ margin: 0, padding: "var(--st-space-5) 0", gap: "var(--st-space-7) var(--st-space-20)" }}
+                  >
                     {group.skills.map((skill) => (
                       <li key={skill.name}>
-                        <button
-                          type="button"
-                          onClick={skill.select}
-                          aria-pressed={skill.isSelected}
-                          className={`inline-flex items-center gap-2 font-bold text-lg whitespace-nowrap ${skill.state === "off" ? "opacity-40" : ""} ${skill.state === "hit" ? "underline underline-offset-4" : ""} hover:underline underline-offset-4`}
-                        >
-                          <LevelBars tier={skill.tier} />
-                          {skill.name}
-                        </button>
+                        <SkillButton skill={skill} tint={tint} />
                       </li>
                     ))}
                   </ul>

@@ -1,4 +1,3 @@
-import { useTheme } from "@/hooks/useTheme";
 import { useSkillsExplorer } from "./useSkillsExplorer";
 import SkillsHeader from "./SkillsHeader";
 import SkillsMapView from "./SkillsMapView";
@@ -6,7 +5,6 @@ import SkillsMatrixView from "./SkillsMatrixView";
 import SkillsExplorerView from "./SkillsExplorerView";
 
 const SkillsSection = () => {
-  const { theme } = useTheme();
   const explorer = useSkillsExplorer();
 
   return (
@@ -29,18 +27,17 @@ const SkillsSection = () => {
             categories={explorer.categories}
             hits={explorer.hits}
             total={explorer.total}
-            theme={theme}
             detail={explorer.detail}
           />
         )}
         {explorer.view === "explorer" && (
-          <SkillsExplorerView categories={explorer.categories} theme={theme} detail={explorer.detail} />
+          <SkillsExplorerView categories={explorer.categories} detail={explorer.detail} />
         )}
       </div>
 
       {explorer.view === "matrix" && (
         <div className="relative z-10">
-          <SkillsMatrixView categories={explorer.categories} theme={theme} />
+          <SkillsMatrixView categories={explorer.categories} />
         </div>
       )}
     </section>

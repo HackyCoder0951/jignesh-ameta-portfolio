@@ -1,10 +1,10 @@
 import { getCategoryTint, levelLabels } from "@/data/skills";
-import LevelBars from "./LevelBars";
+import SkillButton from "./SkillButton";
+import { textStyle } from "./strataText";
 import type { RenderedCategory } from "./useSkillsExplorer";
 
 interface SkillsExplorerViewProps {
   categories: RenderedCategory[];
-  theme: "light" | "dark";
   detail: {
     category: string;
     tintIndex: number;
@@ -22,38 +22,34 @@ const TIERS: { tier: 1 | 2 | 3; name: string }[] = [
   { tier: 3, name: levelLabels[3] },
 ];
 
-const SkillsExplorerView = ({ categories, theme, detail }: SkillsExplorerViewProps) => {
-  const detailTint = getCategoryTint(detail.tintIndex, theme);
+const SkillsExplorerView = ({ categories, detail }: SkillsExplorerViewProps) => {
+  const detailTint = getCategoryTint(detail.tintIndex);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[minmax(0,372px)_minmax(0,1fr)] rounded-md overflow-hidden">
+    <div
+      className="grid grid-cols-1 md:grid-cols-[minmax(0,372px)_minmax(0,1fr)]"
+      style={{ borderRadius: "var(--st-radius-6)", overflow: "clip" }}
+    >
       <div>
         {categories.map((cat, i) => {
-          const tint = getCategoryTint(i, theme);
+          const tint = getCategoryTint(i);
           return (
             <div key={cat.title} style={{ background: tint.bg, color: tint.fg }}>
               <button
                 type="button"
                 aria-expanded={cat.isSelected}
                 onClick={cat.select}
-                className="w-full min-h-[58px] flex items-center justify-between gap-3 px-6 font-bold text-lg hover:underline underline-offset-4"
+                className="w-full flex items-center justify-between st-skill-btn"
+                style={{ ...textStyle.layerName, minHeight: "var(--st-row-height)", gap: "var(--st-space-12)", padding: "0 var(--st-space-24)", border: 0, background: "none", color: "inherit", textAlign: "left" }}
               >
                 {cat.title}
-                <small className="font-mono text-sm font-normal">{cat.matchLabel}</small>
+                <small style={{ ...textStyle.count, fontWeight: 400 }}>{cat.matchLabel}</small>
               </button>
               {cat.isSelected && (
-                <ul className="m-0 px-6 pb-4 list-none">
+                <ul className="m-0 list-none" style={{ padding: "0 var(--st-space-24) var(--st-space-18)" }}>
                   {cat.skills.map((skill) => (
-                    <li key={skill.name}>
-                      <button
-                        type="button"
-                        onClick={skill.select}
-                        aria-pressed={skill.isSelected}
-                        className={`inline-flex items-center gap-2 min-h-[40px] font-bold text-lg ${skill.state === "off" ? "opacity-40" : ""} hover:underline underline-offset-4`}
-                      >
-                        <LevelBars tier={skill.tier} />
-                        {skill.name}
-                      </button>
+                    <li key={skill.name} style={{ minHeight: 40 }}>
+                      <SkillButton skill={skill} tint={tint} variant="skillRow" />
                     </li>
                   ))}
                 </ul>
@@ -64,40 +60,60 @@ const SkillsExplorerView = ({ categories, theme, detail }: SkillsExplorerViewPro
       </div>
 
       <article
-        className="flex flex-col gap-8 p-9 min-w-0"
-        style={{ background: detailTint.bg, color: detailTint.fg }}
+        className="flex flex-col min-w-0"
+        style={{
+          boxSizing: "border-box",
+          gap: "var(--st-space-32)",
+          padding: "var(--st-space-36) var(--st-space-44)",
+          background: detailTint.bg,
+          color: detailTint.fg,
+        }}
         aria-live="polite"
       >
         <div>
-          <div className="font-mono text-sm">
+          <div style={textStyle.meta}>
             {detail.category} / {detail.group}
           </div>
-          <h3 className="text-5xl font-extrabold tracking-tight my-3">{detail.name}</h3>
-          <p className="text-lg font-semibold m-0">{detail.fitsText}</p>
+          <h3 style={{ ...textStyle.panelTitle, margin: "8px 0 10px" }}>{detail.name}</h3>
+          <p style={{ ...textStyle.lead, margin: 0 }}>{detail.fitsText}</p>
         </div>
 
-        <div role="img" aria-label={`Level: ${levelLabels[detail.tier]}`} className="flex gap-2">
-          {TIERS.map((t) => (
-            <div
-              key={t.tier}
-              className={`flex-1 pt-3 text-sm font-bold border-t-[10px] ${t.tier > detail.tier ? "opacity-40" : ""}`}
-              style={{ borderColor: detailTint.fg }}
-            >
-              {t.name}
-            </div>
-          ))}
+        <div role="img" aria-label={`Level: ${levelLabels[detail.tier]}`} className="flex" style={{ gap: "var(--st-space-8)" }}>
+          {TIERS.map((t) => {
+            const reached = t.tier <= detail.tier;
+            return (
+              <div
+                key={t.tier}
+                style={{
+                  ...(reached ? textStyle.step : textStyle.stepOff),
+                  flex: "1 1 0",
+                  paddingTop: reached ? "var(--st-space-10)" : "18.5px",
+                  borderTop: reached ? "var(--st-step-bar) solid currentColor" : "var(--st-border-chip) solid currentColor",
+                }}
+              >
+                {t.name}
+              </div>
+            );
+          })}
         </div>
 
         <div className="mt-auto">
-          <h4 className="font-mono text-sm mb-3 opacity-80">Goes with</h4>
-          <div className="flex flex-wrap gap-2">
+          <h4 style={{ ...textStyle.panelHeading, margin: "0 0 var(--st-space-12)" }}>Goes with</h4>
+          <div className="flex flex-wrap" style={{ gap: "var(--st-space-8)" }}>
             {detail.peers.slice(0, 5).map((p) => (
               <button
                 key={p.name}
                 type="button"
                 onClick={p.select}
-                className="min-h-[36px] px-3 rounded-md border text-sm font-medium"
-                style={{ borderColor: detailTint.fg, color: detailTint.fg }}
+                style={{
+                  ...textStyle.chipLabel,
+                  minHeight: "var(--st-target)",
+                  padding: "0 var(--st-space-13)",
+                  border: "var(--st-border-chip) solid currentColor",
+                  borderRadius: "var(--st-radius-6)",
+                  background: "none",
+                  color: detailTint.fg,
+                }}
               >
                 {p.name}
               </button>

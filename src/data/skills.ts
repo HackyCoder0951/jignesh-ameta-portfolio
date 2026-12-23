@@ -279,19 +279,15 @@ export function roleLabel(role: RoleFit): string {
   return { backend: "Backend", infrastructure: "Infrastructure", devops: "DevOps" }[role];
 }
 
-/** Sequential same-hue tint ramp (brand red, hue 358) across the 8 categories — used by the
- * Map view to show match density. Not a rainbow of different hues per category; every step is
- * the same accent hue, only lightness changes, mirroring the 3-tier level bar's existing use of
- * color as a semantic (not decorative) signal. */
-const LIGHT_TINT_L = [90, 82, 74, 64, 52, 42, 32, 22];
-const DARK_TINT_L = [20, 28, 36, 44, 52, 60, 68, 76];
-
-export function getCategoryTint(index: number, theme: "light" | "dark") {
-  const l = (theme === "dark" ? DARK_TINT_L : LIGHT_TINT_L)[index % 8];
-  const sat = theme === "dark" ? 75 : 70;
+/** Strata design-system layer ramp — 8 categories, surface to deepest, same brand hue.
+ * Pure CSS variables (defined in index.css for both themes), so colors switch with the
+ * site's .dark class automatically; no theme argument needed here. */
+export function getCategoryTint(index: number) {
+  const n = (index % 8) + 1;
   return {
-    bg: `hsl(358 ${sat}% ${l}%)`,
-    fg: l > 55 ? "hsl(0 0% 10%)" : "hsl(0 0% 100%)",
+    bg: `var(--st-layer-${n})`,
+    fg: `var(--st-on-layer-${n})`,
+    faded: `var(--st-faded-layer-${n})`,
   };
 }
 

@@ -1,12 +1,12 @@
 import { getCategoryTint } from "@/data/skills";
 import LevelBars from "./LevelBars";
+import { textStyle } from "./strataText";
 import type { RenderedCategory } from "./useSkillsExplorer";
 
 interface SkillsMapViewProps {
   categories: RenderedCategory[];
   hits: number;
   total: number;
-  theme: "light" | "dark";
   detail: {
     category: string;
     tintIndex: number;
@@ -41,11 +41,11 @@ const EDGE_ENDPOINTS = [
   [139, 121],
 ];
 
-const SkillsMapView = ({ categories, hits, total, theme, detail }: SkillsMapViewProps) => {
-  const detailTint = getCategoryTint(detail.tintIndex, theme);
+const SkillsMapView = ({ categories, hits, total, detail }: SkillsMapViewProps) => {
+  const detailTint = getCategoryTint(detail.tintIndex);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-8">
+    <div className="flex flex-wrap items-start justify-between" style={{ gap: "var(--st-space-40)" }}>
       <div className="skill-map" role="group" aria-label="Skill map">
         <svg
           aria-hidden="true"
@@ -68,11 +68,11 @@ const SkillsMapView = ({ categories, hits, total, theme, detail }: SkillsMapView
           ))}
         </svg>
         <div className="skill-hub">
-          <div className="text-4xl font-extrabold leading-none">{hits}</div>
-          <div className="font-mono text-xs mt-1">of {total} skills</div>
+          <div style={textStyle.hubNumber}>{hits}</div>
+          <div style={{ ...textStyle.count, marginTop: 4 }}>of {total} skills</div>
         </div>
         {categories.map((cat, i) => {
-          const tint = getCategoryTint(i, theme);
+          const tint = getCategoryTint(i);
           return (
             <button
               key={cat.title}
@@ -83,8 +83,8 @@ const SkillsMapView = ({ categories, hits, total, theme, detail }: SkillsMapView
               style={{ left: HEX_POS[i].left, top: HEX_POS[i].top, background: tint.bg, color: tint.fg }}
             >
               <span>
-                <span className="font-bold text-sm leading-tight">{cat.title}</span>
-                <span className="font-mono text-xs">{cat.matchLabel}</span>
+                <span style={textStyle.hexagon}>{cat.title}</span>
+                <small style={textStyle.count}>{cat.matchLabel}</small>
               </span>
             </button>
           );
@@ -92,36 +92,63 @@ const SkillsMapView = ({ categories, hits, total, theme, detail }: SkillsMapView
       </div>
 
       <article
-        className="flex-1 min-w-[320px] min-h-[420px] flex flex-col p-7 rounded-md"
-        style={{ background: detailTint.bg, color: detailTint.fg }}
+        className="flex-1 flex flex-col"
+        style={{
+          minWidth: 320,
+          minHeight: 500,
+          boxSizing: "border-box",
+          padding: "var(--st-space-28) var(--st-space-32)",
+          borderRadius: "var(--st-radius-6)",
+          background: detailTint.bg,
+          color: detailTint.fg,
+        }}
         aria-live="polite"
       >
-        <div className="font-mono text-sm">{detail.category}</div>
-        <h3 className="text-4xl font-extrabold tracking-tight my-3">{detail.name}</h3>
-        <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
-          <span className="inline-flex items-center gap-2">
+        <div style={textStyle.meta}>{detail.category}</div>
+        <h3 style={{ ...textStyle.cardTitle, margin: "6px 0 14px" }}>{detail.name}</h3>
+        <div className="flex flex-wrap items-center" style={{ ...textStyle.bodyStrong, gap: "6px 22px" }}>
+          <span className="inline-flex items-center">
             <LevelBars tier={detail.tier} />
             {detail.tierLabel}
           </span>
           <span>{detail.fitsText}</span>
         </div>
-        <button
-          type="button"
-          onClick={detail.openExplorer}
-          className="self-start mt-5 inline-flex items-center text-sm font-semibold underline underline-offset-4"
+        <a
+          href="#explorer"
+          onClick={(e) => {
+            e.preventDefault();
+            detail.openExplorer();
+          }}
+          className="self-start"
+          style={{
+            ...textStyle.bodyStrong,
+            marginTop: "var(--st-space-20)",
+            minHeight: "var(--st-target)",
+            display: "inline-flex",
+            alignItems: "center",
+            textDecoration: "underline",
+            textUnderlineOffset: "4px",
+          }}
         >
           See everything about it
-        </button>
-        <div className="mt-auto pt-6">
-          <div className="font-mono text-xs mb-2 opacity-80">Goes with</div>
-          <div className="flex flex-wrap gap-2">
+        </a>
+        <div className="mt-auto" style={{ paddingTop: 22 }}>
+          <div style={{ ...textStyle.count, marginBottom: "var(--st-space-10)" }}>Goes with</div>
+          <div className="flex flex-wrap" style={{ gap: "var(--st-space-8)" }}>
             {detail.peers.slice(0, 5).map((p) => (
               <button
                 key={p.name}
                 type="button"
                 onClick={p.select}
-                className="min-h-[36px] px-3 rounded-md border text-sm font-medium"
-                style={{ borderColor: detailTint.fg, color: detailTint.fg }}
+                style={{
+                  ...textStyle.chipLabel,
+                  minHeight: "var(--st-target)",
+                  padding: "0 var(--st-space-13)",
+                  border: "var(--st-border-chip) solid currentColor",
+                  borderRadius: "var(--st-radius-6)",
+                  background: "none",
+                  color: detailTint.fg,
+                }}
               >
                 {p.name}
               </button>
