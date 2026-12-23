@@ -9,7 +9,7 @@ const SkillsSection = () => {
 
   return (
     <section id="skills" className="py-24 relative overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="relative z-10" style={{ padding: "0 var(--st-gutter)" }}>
         <SkillsHeader
           view={explorer.view}
           setView={explorer.setView}
