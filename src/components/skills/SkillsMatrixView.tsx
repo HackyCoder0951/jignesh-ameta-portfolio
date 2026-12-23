@@ -16,7 +16,7 @@ const WAVES = [
 
 const SkillsMatrixView = ({ categories }: SkillsMatrixViewProps) => {
   return (
-    <div className="relative left-1/2 right-1/2 -mx-[50vw] w-screen">
+    <div>
       {categories.map((cat, i) => {
         const tint = getCategoryTint(i);
         return (
