@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { ArrowDown, Download, Server, Shield, Cloud, Network, HardDrive, Activity } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import heroBg from "@/assets/hero-bg.jpg";
 import { getRealStats } from "@/lib/stats";
 
 const roles = [
@@ -54,19 +53,6 @@ const HeroSection = () => {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-24">
-      {/* Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-60"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      />
-
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/40 to-background" />
-
-      {/* Animated Glow Orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse-glow" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/10 rounded-full blur-3xl animate-pulse-glow delay-1000" />
-
       {/* Content */}
       <div className="relative z-10 container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
@@ -78,7 +64,7 @@ const HeroSection = () => {
 
             <h1 className="animate-fade-up-delay-1 text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight">
               <span className="block text-foreground">Hi, I'm</span>
-              <span className="gradient-text text-glow block mt-3">Jignesh Ameta</span>
+              <span className="gradient-text block mt-3">Jignesh Ameta</span>
             </h1>
 
             <div className="animate-fade-up-delay-2 h-12 flex items-center justify-center lg:justify-start">
@@ -171,7 +157,7 @@ const HeroSection = () => {
             </svg>
 
             {/* Center node */}
-            <div className="relative z-10 p-6 rounded-2xl bg-primary/15 border border-primary/30 text-primary shadow-lg">
+            <div className="relative z-10 p-6 rounded-2xl bg-primary/15 border border-primary/30 text-primary">
               <Server className="h-10 w-10" />
             </div>
 

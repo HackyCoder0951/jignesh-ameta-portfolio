@@ -239,16 +239,12 @@ export const getSkillLevel = (percentage: number): { label: string; color: strin
   }
 };
 
-export const categoryAccents = [
-  "from-teal-500/20 to-teal-500/5 text-teal-400 border-teal-500/30",
-  "from-purple-500/20 to-purple-500/5 text-purple-400 border-purple-500/30",
-  "from-sky-500/20 to-sky-500/5 text-sky-400 border-sky-500/30",
-  "from-amber-500/20 to-amber-500/5 text-amber-400 border-amber-500/30",
-  "from-rose-500/20 to-rose-500/5 text-rose-400 border-rose-500/30",
-  "from-indigo-500/20 to-indigo-500/5 text-indigo-400 border-indigo-500/30",
-  "from-emerald-500/20 to-emerald-500/5 text-emerald-400 border-emerald-500/30",
-  "from-fuchsia-500/20 to-fuchsia-500/5 text-fuchsia-400 border-fuchsia-500/30",
-];
+/** Single consistent accent for every skill category card — the design system uses one brand
+ * accent color throughout rather than a rainbow of hues per category. */
+export const categoryAccent = {
+  iconTile: "bg-primary/10 text-primary",
+  leftBar: "border-l-2 border-primary",
+};
 
 export interface CategoryAverage {
   title: string;
