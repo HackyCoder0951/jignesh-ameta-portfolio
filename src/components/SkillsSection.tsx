@@ -7,7 +7,7 @@ const SkillsSection = () => {
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <p className="eyebrow mb-3">02 / Skills</p>
+          <p className="eyebrow mb-3">Skills</p>
           <h2 className="section-heading gradient-text">Skills & Expertise</h2>
           <p className="section-subheading mx-auto">
             A comprehensive toolkit built through hands-on experience in system administration,

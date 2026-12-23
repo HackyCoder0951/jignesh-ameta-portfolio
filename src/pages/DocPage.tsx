@@ -24,7 +24,7 @@ const DocPage = () => {
       <section className="py-24">
         <div className="container mx-auto px-6 text-center">
           <h1 className="text-3xl font-bold text-foreground mb-4">Doc not found</h1>
-          <Link to="/docs" className="text-primary hover:underline">
+          <Link to="/blog" className="text-primary hover:underline">
             ← Back to Docs
           </Link>
         </div>
@@ -46,7 +46,7 @@ const DocPage = () => {
 
       <div className="container mx-auto px-6 relative z-10 max-w-3xl">
         <Link
-          to="/docs"
+          to="/blog"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
         >
           <ArrowLeft className="h-4 w-4" />

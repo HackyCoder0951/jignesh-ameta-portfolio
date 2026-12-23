@@ -37,7 +37,7 @@ const Home = () => {
         <div className="container mx-auto px-6 relative z-10 space-y-10">
           {/* About / Skills / Certifications teaser row */}
           <div className="grid md:grid-cols-3 gap-6">
-            <Link to="/roles" className="glass-card-hover p-6 flex flex-col">
+            <Link to="/about" className="glass-card-hover p-6 flex flex-col">
               <div className="p-2.5 rounded-xl bg-primary/10 text-primary w-fit mb-3">
                 <User className="h-5 w-5" />
               </div>
@@ -53,12 +53,12 @@ const Home = () => {
 
             <div>
               <SkillsRadarChart />
-              <Link to="/skills" className="text-xs text-primary mt-2 flex items-center gap-1 justify-center">
+              <Link to="/projects" className="text-xs text-primary mt-2 flex items-center gap-1 justify-center">
                 View all skills <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
 
-            <Link to="/certifications" className="glass-card-hover p-6 flex flex-col">
+            <Link to="/education" className="glass-card-hover p-6 flex flex-col">
               <div className="p-2.5 rounded-xl bg-primary/10 text-primary w-fit mb-3">
                 <Award className="h-5 w-5" />
               </div>
@@ -127,8 +127,8 @@ const Home = () => {
           </div>
 
           {/* Contact CTA */}
-          <a
-            href="mailto:jignesh.vision.17@gmail.com"
+          <Link
+            to="/contact"
             className="glass-card-hover p-6 flex flex-wrap items-center justify-between gap-4"
           >
             <div className="flex items-center gap-3">
@@ -145,7 +145,7 @@ const Home = () => {
             <span className="text-sm text-primary flex items-center gap-1 flex-shrink-0">
               Get in Touch <ArrowRight className="h-4 w-4" />
             </span>
-          </a>
+          </Link>
         </div>
       </section>
     </>
