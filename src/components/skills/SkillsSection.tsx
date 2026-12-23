@@ -33,13 +33,16 @@ const SkillsSection = () => {
             detail={explorer.detail}
           />
         )}
-        {explorer.view === "matrix" && (
-          <SkillsMatrixView categories={explorer.categories} theme={theme} />
-        )}
         {explorer.view === "explorer" && (
           <SkillsExplorerView categories={explorer.categories} theme={theme} detail={explorer.detail} />
         )}
       </div>
+
+      {explorer.view === "matrix" && (
+        <div className="relative z-10">
+          <SkillsMatrixView categories={explorer.categories} theme={theme} />
+        </div>
+      )}
     </section>
   );
 };

@@ -15,17 +15,17 @@ const WAVES = [
 
 const SkillsMatrixView = ({ categories, theme }: SkillsMatrixViewProps) => {
   return (
-    <div className="-mx-6">
+    <div className="relative left-1/2 right-1/2 -mx-[50vw] w-screen">
       {categories.map((cat, i) => {
         const tint = getCategoryTint(i, theme);
         return (
-          <div key={cat.title} className="relative px-6 sm:px-[5%] py-9" style={{ background: tint.bg, color: tint.fg }}>
+          <div key={cat.title} className="relative px-[5%] py-9" style={{ background: tint.bg, color: tint.fg }}>
             {i > 0 && (
               <svg
                 aria-hidden="true"
                 viewBox="0 0 1280 40"
                 preserveAspectRatio="none"
-                className="absolute left-0 -top-[1px] w-full h-[20px] block"
+                className="absolute left-0 -top-[27px] w-full h-[31px] block"
               >
                 <path d={WAVES[i % WAVES.length]} fill={tint.bg} />
               </svg>
@@ -33,11 +33,11 @@ const SkillsMatrixView = ({ categories, theme }: SkillsMatrixViewProps) => {
             <h3 className="font-mono text-base mb-5">
               {cat.title} <span className="opacity-70">{cat.matchLabel}</span>
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] gap-x-5 gap-y-3">
+            <div className="grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] gap-x-5 gap-y-3 items-center">
               {cat.groups.map((group) => (
                 <div key={group.name} className="contents">
-                  <h4 className="font-mono text-sm opacity-80 m-0 pt-1">{group.name}</h4>
-                  <ul className="flex flex-wrap gap-x-5 gap-y-2 m-0 p-0 list-none py-1">
+                  <h4 className="font-mono text-sm opacity-80 m-0">{group.name}</h4>
+                  <ul className="flex flex-wrap gap-x-5 gap-y-2 m-0 p-0 list-none py-1 items-center">
                     {group.skills.map((skill) => (
                       <li key={skill.name}>
                         <button
