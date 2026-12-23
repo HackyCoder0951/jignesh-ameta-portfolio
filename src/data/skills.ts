@@ -241,6 +241,25 @@ export const skillCategories: SkillCategory[] = [
   }
 ];
 
+/** Display order used by the Skills-section views (Map/Matrix/Explorer) — lightest/most
+ * generic categories first, ending on the deepest specialist skills, matching the Flowstep
+ * mockup's intentional light-to-dark narrative. Independent of the authoring order above so
+ * the raw data can stay grouped however's most readable to edit. */
+export const categoryDisplayOrder = [
+  "Tools & Platforms",
+  "AI & LLM Tools",
+  "Programming Languages",
+  "Backend & Databases",
+  "DevOps & Cloud",
+  "Observability",
+  "OS & Infrastructure",
+  "Networking & Security",
+];
+
+export const orderedSkillCategories: SkillCategory[] = categoryDisplayOrder.map(
+  (title) => skillCategories.find((category) => category.title === title)!
+);
+
 export type LevelTier = 1 | 2 | 3;
 
 export const levelLabels: Record<LevelTier, string> = {

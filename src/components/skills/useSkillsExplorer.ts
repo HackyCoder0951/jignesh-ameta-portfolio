@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import {
-  skillCategories,
+  orderedSkillCategories as skillCategories,
   levelLabels,
   levelTier,
   roleLabel,
@@ -54,7 +54,7 @@ export function useSkillsExplorer() {
   const [view, setView] = useState<ViewMode>("map");
   const [role, setRole] = useState<RoleFit | "">("");
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<Selection>({ catIndex: 2, skillIndex: 0 });
+  const [selected, setSelected] = useState<Selection>({ catIndex: 6, skillIndex: 0 });
 
   const term = query.trim().toLowerCase();
 
