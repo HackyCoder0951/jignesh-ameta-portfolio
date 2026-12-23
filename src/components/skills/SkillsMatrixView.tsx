@@ -16,7 +16,7 @@ const WAVES = [
 
 const SkillsMatrixView = ({ categories }: SkillsMatrixViewProps) => {
   return (
-    <div>
+    <div style={{ borderRadius: "var(--st-radius-6)", overflow: "hidden" }}>
       {categories.map((cat, i) => {
         const tint = getCategoryTint(i);
         return (
@@ -53,7 +53,7 @@ const SkillsMatrixView = ({ categories }: SkillsMatrixViewProps) => {
                 <div key={group.name} className="contents">
                   <h4 style={{ ...textStyle.meta, margin: 0 }}>{group.name}</h4>
                   <ul
-                    className="flex flex-wrap items-center list-none"
+                    className="flex flex-wrap items-center justify-between list-none"
                     style={{ margin: 0, padding: "var(--st-space-5) 0", gap: "var(--st-space-7) var(--st-space-20)" }}
                   >
                     {group.skills.map((skill) => (
