@@ -160,6 +160,77 @@
   .rule {
     @apply border-t border-border;
   }
+
+  .skill-map {
+    position: relative;
+    width: 640px;
+    max-width: 100%;
+    height: 500px;
+  }
+
+  .skill-hex {
+    position: absolute;
+    width: 124px;
+    height: 136px;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+
+  .skill-hex > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+    padding: 0 8px;
+    text-align: center;
+  }
+
+  .skill-hex:focus-visible,
+  .skill-hex[aria-pressed="true"] {
+    outline: 3px solid hsl(var(--foreground));
+    outline-offset: -6px;
+  }
+
+  .skill-hub {
+    position: absolute;
+    left: 246px;
+    top: 169px;
+    width: 148px;
+    height: 162px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+
+  @media (max-width: 760px) {
+    .skill-map {
+      width: 100%;
+      height: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+      gap: 8px;
+      justify-items: center;
+    }
+
+    .skill-map svg,
+    .skill-hub {
+      display: none;
+    }
+
+    .skill-hex {
+      position: static;
+    }
+  }
 }
 
 @layer utilities {
